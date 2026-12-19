@@ -2,25 +2,23 @@
     "layer": "top", // Waybar at top layer "position": "bottom", // Waybar position (top|bottom|left|right)
     "height": 30, // Waybar height (to be removed for auto height)
     "spacing": 5, // Gaps between modules (4px)
-    "fixed-center": false,
+    // "fixed-center": false,
     // Choose the order of the modules
+    // "modules-center": ["hyprland/window"],
     "modules-left": ["hyprland/workspaces"],
-
-    "modules-center": ["hyprland/window"],
-
-    "modules-right": ["idle_inhibitor","tray","network", "bluetooth","pulseaudio","cpu", "memory","temperature", "battery", "clock"],
+    "modules-right": ["idle_inhibitor","network", "bluetooth","pulseaudio","cpu", "memory","disk","temperature", "battery", "clock"],
     //"battery#bat2", 
 
     "hyprland/workspaces": {
-    	"format": "{name}: {icon}",
+        "format": "{name}: {icon}",
     	"format-icons": {
     		"urgent": "",
     		"focused": "",
     		"active": "",
     		"default": ""
     	},
-      "on-click": "activate",
-    	"on-scroll-up": "hyprctl dispatch workspace r-1",
+        "on-click": "activate",
+        "on-scroll-up": "hyprctl dispatch workspace r-1",
     	"on-scroll-down": "hyprctl dispatch workspace r+1"
     },
     
@@ -30,15 +28,10 @@
         "format-icons": {
             "activated": "",
             "deactivated": "",
-            "on-click": "killall hypridle",
-            "on-click-right": "hyprctl dispatch exec hypridle"
+            "on-click-activated": "kitty -e killall hypridle",
+            "on-click-deactivated": "kitty -e hyprctl dispatch exec hypridle"
         }
     },
-    "tray": {
-        "icon-size": 21,
-        "spacing":10
-    },
-
     "bluetooth": {
       "format": ": {status}",
       "format-on": " On",
@@ -50,17 +43,17 @@
       "format-icons": {
           "default": ["󰤾","󰤿","󰥀","󰥁","󰥁","󰥂","󰥃","󰥄","󰥅","󰥆","󰥈"]
       },
-      "on-click":"bluetui"
+      "on-click":"kitty -e bluetui"
     },
 
     "network": {
         // "interface": "wlp2*", // (Optional) To force the use of this interface
-        "format-wifi": "{signalStrength}% ",
+        "format-wifi": "{signalStrength}%  ",
         "format-ethernet": "{ipaddr}/{cidr} 󰈁",
-        "tooltip-format": true,
-        "format-disconnected": "out"
-        // "format-alt": "{ifname}: {ipaddr}/{cidr}",
-	      // "on-click": "nmtui"
+        "interval": 1,
+        "tooltip": true,
+        "format-disconnected": "out",
+	    "on-click": "kitty -e nmtui-vi"
     },
     "pulseaudio": {
         // "scroll-step": 1, // %, can be a float
@@ -76,16 +69,26 @@
         "on-click": "com.saivert.pwvucontrol"
     },
     "cpu": {
-      "format": "  {icon0}{icon1}{icon2}{icon3}{icon4}{icon5}{icon6}{icon7} {usage:>1}%",
-      "format-icons": ["▁", "▂", "▃", "▄", "▅", "▆", "▇", "█"]
+        "format": "  {icon0}{icon1}{icon2}{icon3}{icon4}{icon5}{icon6}{icon7} {usage:>1}%",
+        "format-icons": ["▁", "▂", "▃", "▄", "▅", "▆", "▇", "█"],
+        "on-click": "kitty -e btop"
     },
     "memory": {
-      "format": "󰍛 {used:0.1f}G/{total:0.1f}G"
+        "format": "󰍛 {used:0.1f}G/{total:0.1f}G",
+        "on-click": "kitty -e btop"
     },
+    "disk": {
+      "path": "/",
+      "format": " {percentage_used}%",
+      "tooltip-format":"{free} / {total} available",
+
+      "interval": 30
+    },  
     "temperature": {
         "critical-threshold": 80,
         "format": "{temperatureC}°C {icon}",
-        "format-icons": ["","","", "", ""]
+        "format-icons": ["","","", "", ""],
+        "on-click": "kitty -e btop"
     },
 
     "battery": {
@@ -103,6 +106,7 @@
         "format": "{:%H:%M}",
         "timezone": "Italy/Rome",
         "tooltip-format": "<tt>{calendar}</tt>",
+        "tooltip": true,
         "format-alt": "{:%a %d-%m-%Y}",
         "calendar": {
           "mode": "month",
@@ -147,4 +151,8 @@
         "tooltip-format": "MPD (connected)",
         "tooltip-format-disconnected": "MPD (disconnected)"
     },
+    "tray": {
+        "icon-size": 21,
+        "spacing":10
+    }
 }

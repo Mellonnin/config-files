@@ -43,7 +43,6 @@
   lctl lmet @sym           spc            @sym2 @mmet rctl
 )
 
-
 #|
   esc    f1    f2    f3    f4  f5  f6  f7  f8  f9  f10  f11  f12  
   λ      Θ     Ω     ∧     ∨   ∈   ∀   ∃   ∪   ∩   ⊂    ⊆    _    bspc
@@ -51,10 +50,6 @@
   @ectl  %     {     [     (   -   +   )   ]   }   :    lsht \    ret
   lsft   ¬     ~     !     =   &   @   _   <   >   ?    rsft   
   lctl   lmet  @sym           spc          @sym2   @mmet   rctl
-
-
-
-
 |#
  
 
