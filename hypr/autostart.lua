@@ -1,4 +1,4 @@
-hl.on("hyprland.start", function ()
+hl.on("hyprland.start", function()
   -- deamon manager
   hl.exec_cmd("hypridle")
 
@@ -36,9 +36,6 @@ hl.on("hyprland.start", function ()
   -- hl.exec_cmd("[workspace 2 silent] kitty --working-directory ~/Documents/appunti/md/")
   hl.exec_cmd("[workspace 3 silent] librewolf")
   -- hl.exec_cmd("[workspace 9 silent] kitty -e bluetui")
-  hl.exec_cmd("[workspace 10 silent] kitty -e btop")
+  -- hl.exec_cmd("[workspace 10 silent] kitty -e btop")
   --
 end)
-
-
-
