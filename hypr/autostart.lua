@@ -31,10 +31,10 @@ hl.on("hyprland.start", function()
 
   -- -- workspaces
   hl.exec_cmd("[workspace 1 silent] kitty -e tmux")
+  hl.exec_cmd("[workspace 3 silent] librewolf")
   -- hl.exec_cmd("[workspace 10 silent] kitty --working-directory ~/Documents/appunti/reti/ -e sioyek reti.pdf")
   -- hl.exec_cmd("[workspace 10 silent] kitty --working-directory ~/Documents/appunti/md/ -e sioyek Lezione_26-09.pdf")
   -- hl.exec_cmd("[workspace 2 silent] kitty --working-directory ~/Documents/appunti/md/")
-  hl.exec_cmd("[workspace 3 silent] librewolf")
   -- hl.exec_cmd("[workspace 9 silent] kitty -e bluetui")
   -- hl.exec_cmd("[workspace 10 silent] kitty -e btop")
   --

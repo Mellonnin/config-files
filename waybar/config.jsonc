@@ -28,8 +28,8 @@
         "format-icons": {
             "activated": "",
             "deactivated": "",
-            "on-click-activated": "kitty -e killall hypridle",
-            "on-click-deactivated": "kitty -e hyprctl dispatch exec hypridle"
+            "on-click": "kitty -e killall hypridle",
+            "on-click-right": "kitty -e hyprctl dispatch exec hypridle"
         }
     },
     "bluetooth": {
@@ -107,7 +107,7 @@
         "timezone": "Italy/Rome",
         "tooltip-format": "<tt>{calendar}</tt>",
         "tooltip": true,
-        "format-alt": "{:%a %d-%m-%Y}",
+        "format-alt": "{:%a %d/%m/%Y}",
         "calendar": {
           "mode": "month",
           "weeks-pos": "right",
